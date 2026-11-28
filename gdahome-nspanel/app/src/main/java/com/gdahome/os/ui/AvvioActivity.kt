@@ -38,6 +38,9 @@ class AvvioActivity : AppCompatActivity() {
     private val handler = Handler(Looper.getMainLooper())
     private var contoAllaRovescia = 0
     private var fermo = false
+    /* GdAHome e' gia' stata aperta da onCreate: il primo onResume non la
+     * riapre una seconda volta. */
+    private var apertaAllaPartenza = false
 
     private val tick = object : Runnable {
         override fun run() {
@@ -50,6 +53,12 @@ class AvvioActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        /* All'accensione GdAHome si apre per prima cosa, non dopo: prima si
+         * disegnava questa schermata (sul pannello, appena acceso, quattro
+         * secondi) e si aspettava ancora mezzo secondo, e solo dopo partiva
+         * GdAHome. Ora parte subito, e questa schermata si prepara dietro. */
+        cfg = Config(this)
+        if (savedInstanceState == null && aperture.isEmpty()) apertaAllaPartenza = apriSubito()
         setContentView(R.layout.activity_avvio)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         stato = findViewById(R.id.stato)
@@ -70,6 +79,10 @@ class AvvioActivity : AppCompatActivity() {
         nascondiLeBarre()
         handler.removeCallbacks(tick)
         if (fermo) return mostraTasti(null)
+        if (apertaAllaPartenza) {
+            apertaAllaPartenza = false
+            return
+        }
 
         if (packageManager.getLaunchIntentForPackage(cfg.gdaPackage) == null) {
             return mostraTasti(getString(R.string.manca_app))
@@ -101,6 +114,20 @@ class AvvioActivity : AppCompatActivity() {
 
     @Deprecated("La home del pannello: indietro non esce")
     override fun onBackPressed() { fermaIlConto() }
+
+    /* Come apriGdAHome, ma prima che la schermata ci sia: niente scritte, e
+     * se non riesce torna false e ci pensa onResume, come prima. */
+    private fun apriSubito(): Boolean {
+        val intent = packageManager.getLaunchIntentForPackage(cfg.gdaPackage) ?: return false
+        return try {
+            startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED))
+            overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
+            aperture += SystemClock.elapsedRealtime()
+            true
+        } catch (e: Exception) {
+            false
+        }
+    }
 
     private fun apriGdAHome() {
         val intent = packageManager.getLaunchIntentForPackage(cfg.gdaPackage)
