@@ -16,11 +16,18 @@ MARCHIO = Image.open(os.path.join(QUI, "gda-marchio.png")).convert("RGBA")
 
 FONDO_ALTO, FONDO, FONDO_BASSO = (7, 13, 25), (11, 18, 32), (3, 8, 15)
 BLU, ORO, NOME, RIGA = (59, 130, 246), (246, 184, 92), (230, 236, 245), (140, 156, 181)
-FPS = 25
+# 15 fotogrammi al secondo, e un giro di 24: l'animazione gira mentre Android
+# si accende, e ogni fotogramma e' un PNG a schermo intero da decodificare sul
+# processore del pannello. A 25 fotogrammi, con un giro di 40, rubava un core
+# all'avvio stesso.
+FPS = 15
 
 MODELLI = {
     "86": (480, 480),     # NSPanel Pro 86: 3,95" 480x480
-    "120": (750, 1334),   # NSPanel Pro 120: 4,7" 750x1334
+    # NSPanel Pro 120: 4,7". Lo schermo e' 750x1334 di suo, ma il pannello sta
+    # in orizzontale e Android lo mostra cosi' anche all'avvio: in verticale
+    # l'animazione restava una fascia stretta al centro, tagliata sopra e sotto.
+    "120": (1334, 750),
 }
 
 def font(size):
@@ -83,7 +90,7 @@ def fotogramma(W, H, fase, t):
     """fase 'entra' (t 0..1) o 'gira' (t 0..1 ciclico)."""
     base = fondo(W, H).convert("RGBA")
     lato = int(min(W, H) * 0.36)
-    cx, cy = W // 2, int(H * 0.44)
+    cx, cy = W // 2, int(H * (0.44 if H > W else 0.42))
     if fase == "entra":
         e = 1 - (1 - t) ** 3
         scala, alfa, forza, giro = 0.82 + 0.18 * e, e, e, 0
@@ -112,7 +119,7 @@ def crea(modello, uscita):
     W, H = MODELLI[modello]
     with zipfile.ZipFile(uscita, "w", zipfile.ZIP_STORED) as z:
         z.writestr("desc.txt", f"{W} {H} {FPS}\np 1 0 part0\np 0 0 part1\n")
-        n0, n1 = 25, 40
+        n0, n1 = 15, 24
         for i in range(n0):
             z.writestr(f"part0/{i:03d}.png", fotogramma(W, H, "entra", i / (n0 - 1)))
         for i in range(n1):
