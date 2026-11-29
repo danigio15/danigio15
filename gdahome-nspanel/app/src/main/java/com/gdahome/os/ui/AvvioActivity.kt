@@ -185,5 +185,8 @@ class AvvioActivity : AppCompatActivity() {
     companion object {
         /** Quando è stata aperta GdAHome negli ultimi 60 secondi (per accorgersi se cade in continuazione). */
         private val aperture = mutableListOf<Long>()
+
+        /** Se in questa accensione l'avvio ha gia' aperto GdAHome. */
+        fun gdahomeGiaAperta(): Boolean = aperture.isNotEmpty()
     }
 }
