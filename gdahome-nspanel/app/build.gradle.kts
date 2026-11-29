@@ -9,8 +9,9 @@ android {
 
     defaultConfig {
         applicationId = "com.gdahome.os"
-        // GdAHome OS: NSPanel Pro (86) e NSPanel Pro 120, Android 8.1 (API 27)
-        minSdk = 26
+        // GdAHome OS: NSPanel Pro (86) e NSPanel Pro 120 (Android 8.1), e i
+        // display senza root, fra cui lo Shelly Wall Display (Android 7.0)
+        minSdk = 24
         targetSdk = 34
         // Il numero lo da' la CI dell'add-on (GDAHOME_OS_CODICE, il numero della
         // corsa, che cresce sempre): cosi' ogni GdAHome OS nuovo e' «piu' nuovo»

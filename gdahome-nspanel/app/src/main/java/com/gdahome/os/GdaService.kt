@@ -1,6 +1,5 @@
 package com.gdahome.os
 
-import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -9,6 +8,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.IBinder
+import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import com.gdahome.os.ui.AvvioActivity
 
@@ -26,7 +26,10 @@ class GdaService : Service() {
         val pi = PendingIntent.getActivity(
             this, 0, Intent(this, AvvioActivity::class.java), PendingIntent.FLAG_IMMUTABLE
         )
-        val n = Notification.Builder(this, CHANNEL)
+        /* NotificationCompat: il costruttore col canale di Notification.Builder
+         * c'e' solo da Android 8, e GdAHome OS gira anche sul 7 (lo Shelly
+         * Wall Display). Sul 7 il canale non serve e si ignora. */
+        val n = NotificationCompat.Builder(this, CHANNEL)
             .setContentTitle(getString(R.string.service_running))
             .setSmallIcon(R.drawable.ic_stato)
             .setContentIntent(pi)
