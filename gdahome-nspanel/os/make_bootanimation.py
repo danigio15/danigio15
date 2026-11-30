@@ -374,14 +374,13 @@ def crea(modello, uscita):
 PRONTO = 22.0
 
 def per_l_app(modello, box, tav, logo_q, app):
-    """I disegni per GdAHome Muro: il logo senza barra (`assets/avvio/`) e la
+    """I disegni per GdAHome Muro: il logo senza barra (`assets/caricamento/`) e la
     schermata d'avvio di Android (`res/drawable-*-nodpi/avvio_muro.png`).
     Stessa tavolozza dell'animazione: i pixel del logo sono gli stessi."""
     W, H = MODELLI[modello]
     senza = logo_q
-    os.makedirs(os.path.join(app, "assets", "avvio"), exist_ok=True)
-    dove = os.path.join(app, "assets", "avvio", f"avvio-{modello}.png")
-    senza.save(dove, "PNG", optimize=True)
+    # Nella cartella delle immagini dell'attesa, che l'app ha gia' fra le sue.
+    senza.save(os.path.join(app, "assets", "caricamento", f"muro-{modello}.png"), "PNG", optimize=True)
     # La schermata d'avvio: il 120 e' «long» (largo), l'86 no; quella senza
     # qualificatore e' dell'86, che va bene anche per uno schermo sconosciuto.
     res = "drawable-long-nodpi" if modello == "120" else "drawable-nodpi"
