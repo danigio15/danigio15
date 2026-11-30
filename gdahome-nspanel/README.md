@@ -27,7 +27,7 @@ e nient'altro, perché un PX30 con 2 GB di memoria vada veloce:
 | **App GdAHome** (`com.gdahome.gdahome`) | L'interfaccia: la **plancia a muro** di GdAHome, abbinata all'add-on di casa. È l'app ufficiale, la stessa del telefono. |
 | **GdAHome OS** (`com.gdahome.os`) | Lo strato di sistema. È la schermata home: all'accensione apre GdAHome e la riapre se si chiude. Gestisce relè, Zigbee, sensori e MQTT. |
 | `gdaserial` | Il ponte del chip Zigbee integrato verso la rete, per Zigbee2MQTT e ZHA. |
-| Animazione d'avvio | Il marchio GdAHome, nello stile dell'avvio dell'app, per 480×480 e 750×1334. |
+| Animazione d'avvio | Il logo dell'accensione, fermo, e sotto la barra che cresce coi secondi dall'accensione; l'app GdAHome Muro la continua fino alla plancia. Per 480×480 e 750×1334. |
 | Android 8.1, alleggerito | Senza app Sonoff/eWeLink e senza le app inutili a muro: browser, galleria, musica, sfondi animati, stampa e altre. |
 
 Kernel e driver restano quelli originali (schermo, touch, Wi-Fi, GPIO): sono gli unici che
